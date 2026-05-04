@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cryptous</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #1a0033, #2b0057);
+        color: white;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 80px;
+        background: #301934;
+      }
+
+      .logo {
+        font-size: 22px;
+        font-weight: bold;
+        color: #ff4d6d;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #ccc;
+        font-size: 14px;
+      }
+
+      .nav-links a:hover {
+        color: white;
+      }
+
+      .trade-btn {
+        border: 1px solid #ff4d6d;
+        padding: 10px 20px;
+        border-radius: 25px;
+        color: #ff4d6d;
+        text-decoration: none;
+      }
+
+      .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 80px;
+      }
+
+      .hero-text {
+        max-width: 500px;
+      }
+
+      .hero-text h1 {
+        font-size: 42px;
+        line-height: 1.3;
+        margin-bottom: 20px;
+      }
+
+      .hero-text p {
+        color: #aaa;
+        margin-bottom: 25px;
+        font-size: 14px;
+      }
+
+      .btn {
+        background: #ff4d6d;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        color: white;
+        cursor: pointer;
+      }
+
+      .hero-image img {
+        width: 350px;
+        animation: float 3s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .loader {
+        width: 18px;
+        height: 18px;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        margin: 40px auto;
+        opacity: 0.7;
+      }
+      h1 {
+        text-align: center;
+        margin: 40px 0 20px;
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      .container {
+        width: 95%;
+        margin: auto;
+        background: #2a004d;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      thead {
+        background: #4b0082;
+      }
+
+      thead th {
+        padding: 15px;
+        font-size: 14px;
+        text-align: left;
+        color: #ccc;
+      }
+
+      tbody tr {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      }
+
+      tbody td {
+        padding: 18px 15px;
+        font-size: 14px;
+      }
+
+      .coin {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .coin img {
+        width: 24px;
+        height: 24px;
+      }
+
+      .green {
+        color: #00ff99;
+      }
+
+      .red {
+        color: #ff4d4d;
+      }
+
+      .chart {
+        width: 40px;
+        height: 20px;
+        background-size: cover;
+      }
+
+      .section {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+      }
+
+      .section h2 {
+        font-size: 24px;
+        margin-bottom: 40px;
+        font-weight: 700;
+        color: #222;
+      }
+
+      .cards {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: #eee;
+        width: 260px;
+        padding: 35px 25px;
+        border-radius: 12px;
+        text-align: center;
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      .icon {
+        width: 50px;
+        height: 50px;
+        margin: 0 auto 15px;
+      }
+
+      .icon img {
+        width: 100%;
+      }
+
+      .card h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+        color: #111;
+      }
+
+      .card p {
+        font-size: 13px;
+        color: #444;
+        line-height: 1.6;
+      }
+
+      .download-section {
+        background-color: #1a0033;
+        color: white;
+        padding: 80px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .mob-container {
+        max-width: 1100px;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .content-left {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .content-left h3 {
+        font-size: 1.5rem;
+        font-weight: 500;
+        margin-bottom: 10px;
+      }
+
+      .content-left h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-top: 0;
+        margin-bottom: 25px;
+      }
+
+      .content-left p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #d1d1d1;
+        margin-bottom: 35px;
+        max-width: 500px;
+      }
+
+      .app-buttons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .app-buttons img {
+        height: 45px;
+        transition: opacity 0.2s;
+      }
+
+      .app-buttons img:hover {
+        opacity: 0.8;
+      }
+
+      .content-right {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        min-width: 300px;
+      }
+
+      .phone-mockup-wrapper img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .learn-section {
+        background: #f5f5f7;
+        padding: 80px 40px;
+        text-align: center;
+      }
+
+      .section-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 50px;
+        color: #1b0033;
+      }
+
+      .card-container {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: #ffffff;
+        width: 320px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        text-align: left;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      .card-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+      }
+
+      .card-content {
+        padding: 20px;
+      }
+
+      .card-content h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+        color: #1b0033;
+      }
+
+      .card-content p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      .card-footer {
+        font-size: 12px;
+        color: #999;
+      }
+
+      .footer-section {
+        background-color: #1a0033;
+        color: white;
+        padding: 60px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .newsletter {
+        text-align: center;
+        margin-bottom: 80px;
+      }
+
+      .newsletter h2 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .newsletter p {
+        font-size: 16px;
+        color: #d1d1d1;
+        margin-bottom: 30px;
+      }
+
+      .subscribe-form {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .subscribe-form input {
+        width: 350px;
+        padding: 12px 25px;
+        border-radius: 50px;
+        border: none;
+        outline: none;
+        font-size: 14px;
+      }
+
+      .subscribe-form button {
+        background-color: #ff6b6b; 
+        color: white;
+        padding: 12px 35px;
+        border-radius: 50px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .subscribe-form button:hover {
+        background-color: #ff5252;
+      }
+
+      .footer-links {
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        justify-content: space-between;
+        padding-top: 60px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1); 
+      }
+
+      .link-column h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 25px;
+      }
+
+      .link-column ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .link-column ul li {
+        margin-bottom: 12px;
+      }
+
+      .link-column ul li a {
+        color: #b5b5b5;
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.2s;
+      }
+
+      .link-column ul li a:hover {
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="logo">Cryptous</div>
+
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Company</a>
+        <a href="#">About</a>
+        <a href="#">Pricing</a>
+        <a href="#">Team</a>
+        <a href="#">Contact</a>
+        <a href="#" style="color: #ff4d6d">Blog</a>
+      </div>
+
+      <a href="#" class="trade-btn">Trade Now</a>
+    </div>
+
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Make better business<br />with Cryptocurrency</h1>
+        <p>
+          We offer users a fully operational long-term rental platform. It
+          leverages blockchain technology.
+        </p>
+        <button class="btn">Get Whitelisted</button>
+      </div>
+
+      <div class="hero-image">
+        <img src="C:\oppty task pic\illu.png" alt="crypto" />
+      </div>
+    </div>
+
+    <div class="loader"></div>
+
+    <h1>Today's Cryptocurrency Prices</h1>
+
+    <div class="container">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>NAME</th>
+            <th>PRICE</th>
+            <th>24H %</th>
+            <th>7D %</th>
+            <th>MARKET CAP</th>
+            <th>VOLUME(24H)</th>
+            <th>LAST 7 DAYS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="coin">
+              <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.png" />
+              Bitcoin BTC
+            </td>
+            <td>$55,206.61</td>
+            <td class="green">▲ 0.92%</td>
+            <td class="green">▲ 15.86%</td>
+            <td>$1,046,899,935,348</td>
+            <td>$653,452 BTC</td>
+            <td><div class="chart"></div></td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td class="coin">
+              <img src="https://cryptologos.cc/logos/ethereum-eth-logo.png" />
+              Ethereum ETH
+            </td>
+            <td>$3,506.21</td>
+            <td class="red">▼ 0.45%</td>
+            <td class="green">▲ 8.12%</td>
+            <td>$402,899,935,348</td>
+            <td>$213,452 ETH</td>
+            <td><div class="chart"></div></td>
+          </tr>
+
+          <tr>
+            <td>3</td>
+            <td class="coin">
+              <img src="https://cryptologos.cc/logos/cardano-ada-logo.png" />
+              Cardano ADA
+            </td>
+            <td>$2.15</td>
+            <td class="red">▼ 1.12%</td>
+            <td class="red">▼ 4.86%</td>
+            <td>$69,899,935,348</td>
+            <td>$53,452 ADA</td>
+            <td><div class="chart"></div></td>
+          </tr>
+
+          <tr>
+            <td>4</td>
+            <td class="coin">
+              <img src="https://cryptologos.cc/logos/tether-usdt-logo.png" />
+              Tether USDT
+            </td>
+            <td>$1.00</td>
+            <td class="green">▲ 0.01%</td>
+            <td class="green">▲ 0.05%</td>
+            <td>$89,899,935,348</td>
+            <td>$23,452 USDT</td>
+            <td><div class="chart"></div></td>
+          </tr>
+
+          <tr>
+            <td>5</td>
+            <td class="coin">
+              <img src="https://cryptologos.cc/logos/avalanche-avax-logo.png" />
+              Avalanche AVAX
+            </td>
+            <td>$55.20</td>
+            <td class="red">▼ 0.92%</td>
+            <td class="green">▲ 3.21%</td>
+            <td>$25,899,935,348</td>
+            <td>$12,452 AVAX</td>
+            <td><div class="chart"></div></td>
+          </tr>
+
+          <tr>
+            <td>6</td>
+            <td class="coin">
+              <img src="https://cryptologos.cc/logos/algorand-algo-logo.png" />
+              Algorand ALGO
+            </td>
+            <td>$1.02</td>
+            <td class="green">▲ 2.14%</td>
+            <td class="red">▼ 0.66%</td>
+            <td>$6,899,935,348</td>
+            <td>$9,452 ALGO</td>
+            <td><div class="chart"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>The most trusted cryptocurrency platform</h2>
+
+      <div class="cards">
+        <!-- CARD 1 -->
+        <div class="card">
+          <div class="icon">
+            <img
+              src="C:\Users\DELL 5490\Downloads\Screenshot_4-5-2026_161241_.jpeg"
+              alt=""
+            />
+          </div>
+          <h3>Ease of Trading</h3>
+          <p>
+            Intuitive interface<br />
+            Instant deposit options<br />
+            Cash out directly to your bank account
+          </p>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card">
+          <div class="icon">
+            <img
+              src="C:\Users\DELL 5490\Downloads\Screenshot_4-5-2026_16132_.jpeg"
+              alt=""
+            />
+          </div>
+          <h3>Institutional-grade Security</h3>
+          <p>
+            98% of assets stored safely offline<br />
+            Highly encrypted personal data<br />
+            Whitelisting and confirmations
+          </p>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card">
+          <div class="icon">
+            <img
+              src="C:\Users\DELL 5490\Downloads\Screenshot_4-5-2026_161311_.jpeg"
+              alt=""
+            />
+          </div>
+          <h3>Proven Reliability</h3>
+          <p>
+            Exchanging bitcoin since 2011<br />
+            Industry-leading uptime<br />
+            24/7 dedicated support
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <section class="download-section">
+      <div class="mob-container">
+        <div class="content-left">
+          <h3>Try the future, today.</h3>
+          <h1>Download Crypto</h1>
+          <p>
+            Stay connected to the market with our mobile app. Featuring advanced
+            order types and analytical tools for experienced traders, as well as
+            a simple buy & sell interface for those just getting started.
+          </p>
+
+          <div class="app-buttons">
+            <a href="#"
+              ><img
+                src="C:\Users\DELL 5490\Downloads\Screenshot_4-5-2026_142316_ (1).jpeg"
+                alt="Available on the App Store"
+            /></a>
+            <a href="#"
+              ><img
+                src="C:\Users\DELL 5490\Downloads\Screenshot_4-5-2026_142338_.jpeg"
+                alt="Android app on Google Play"
+            /></a>
+          </div>
+        </div>
+
+        <div class="content-right">
+          <div class="phone-mockup-wrapper">
+            <img src="C:\oppty task pic\phone.png" alt="Crypto App Mockup" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="learn-section">
+      <h2 class="section-title">Learn to thrive</h2>
+
+      <div class="card-container">
+        <article class="card">
+          <img
+            src="C:\Users\DELL 5490\Downloads\Screenshot_4-5-2026_143510_.jpeg"
+            alt="Leveraged Pairs Graphic"
+            class="card-image"
+          />
+          <div class="card-content">
+            <h3>New Leveraged Pairs Added</h3>
+            <p>
+              We urge everyone adopt good cybersecurity habits, and use unique
+              passwords...
+            </p>
+            <span class="card-footer"
+              >By: Jennia Peris | 15/07/2021 | 5 Min read</span
+            >
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="C:\Users\DELL 5490\Downloads\Screenshot_4-5-2026_143544_.jpeg"
+            alt="Bitcoin chart on mobile"
+            class="card-image"
+          />
+          <div class="card-content">
+            <h3>Understanding Bitcoin</h3>
+            <p>
+              Learn how Bitcoin works and why it's reshaping the financial
+              industry...
+            </p>
+            <span class="card-footer"
+              >By: John Smith | 12/07/2021 | 7 Min read</span
+            >
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="C:\Users\DELL 5490\Downloads\Screenshot_4-5-2026_143556_.jpeg"
+            alt="Gold crypto coins"
+            class="card-image"
+          />
+          <div class="card-content">
+            <h3>Future of Crypto</h3>
+            <p>
+              Experts discuss the potential of blockchain and cryptocurrency for
+              global trade...
+            </p>
+            <span class="card-footer"
+              >By: Sarah Lee | 10/07/2021 | 6 Min read</span
+            >
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer-section">
+      <div class="newsletter">
+        <h2>Never miss a drop</h2>
+        <p>Subscribe for the latest news, drops & collectibles</p>
+        <form class="subscribe-form">
+          <input type="email" placeholder="Enter your email address" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+
+      <div class="footer-links">
+        <div class="link-column">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Terms of use</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+        </div>
+        <div class="link-column">
+          <h3>Businesses</h3>
+          <ul>
+            <li><a href="#">Prime</a></li>
+            <li><a href="#">Custody</a></li>
+            <li><a href="#">Asset Hub</a></li>
+            <li><a href="#">Commerce</a></li>
+          </ul>
+        </div>
+        <div class="link-column">
+          <h3>Exchange</h3>
+          <ul>
+            <li><a href="#">Exchange Home</a></li>
+            <li><a href="#">Margin Trading</a></li>
+            <li><a href="#">Derivatives Trading</a></li>
+            <li><a href="#">Trading Arena</a></li>
+          </ul>
+        </div>
+        <div class="link-column">
+          <h3>Blockchain</h3>
+          <ul>
+            <li><a href="#">Chain Explorer</a></li>
+            <li><a href="#">The Syndicate</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Cryptous Credit</a></li>
+          </ul>
+        </div>
+        <div class="link-column">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="#">Prices</a></li>
+            <li><a href="#">Site Widgets</a></li>
+            <li><a href="#">Tax</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
